@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vittora • Cidade Online</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1815;color:#e9eee9;font:14px system-ui}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#0f1c18;border-bottom:1px solid #2f4a41}
+.logo{font-weight:800;font-size:22px;letter-spacing:5px;color:#dbb76a}small{color:#9db3a8}
+main{display:grid;grid-template-columns:230px 1fr;height:calc(100dvh - 56px)}
+aside{padding:14px;background:#14231f;border-right:1px solid #2f4a41;overflow:auto}
+button,input{font:inherit;color:inherit;border:1px solid #45645a;background:#1d3831;border-radius:6px;padding:9px 11px}
+button{cursor:pointer;text-align:left}button:hover{background:#2f5546}
+.money{font-size:22px;color:#dbb76a}.bar{height:7px;background:#2c3b36;border-radius:8px;margin:6px 0 14px}.bar i{display:block;height:100%;background:#79bd85;border-radius:8px;transition:width .3s}
+.actions{display:grid;gap:7px;margin:12px 0}#world{position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;top:14px;left:14px;background:#101c19e6;padding:10px 15px;border:1px solid #6f6a4c;border-radius:8px;pointer-events:none}
+.chat{position:absolute;bottom:14px;left:14px;width:min(430px,calc(100% - 28px));background:#0f1c19ea;border:1px solid #45645a;border-radius:10px;padding:10px}
+#messages{height:90px;overflow:auto;line-height:1.55;color:#c9d9d0}#messages .e{color:#e08a7a}#messages .s{color:#a8d3b3}
+.chat form{display:flex;gap:6px}.chat input{flex:1;min-width:0}
+#login{position:fixed;inset:0;background:#0d1815;display:grid;place-items:center;z-index:9}
+#login div{width:min(330px,90vw);display:grid;gap:10px}#login h1{margin:0;text-align:center;letter-spacing:8px;color:#dbb76a}#err{color:#e08a7a;min-height:18px}
+#panel{position:fixed;inset:0;background:#000a;z-index:8;display:grid;place-items:center}#panel[hidden]{display:none}
+#pbody{width:min(640px,94vw);max-height:86vh;overflow:auto;background:#14231f;border:1px solid #8a7a45;border-radius:10px;padding:16px}
+#pbody table{width:100%;border-collapse:collapse}#pbody td{padding:5px 4px;border-bottom:1px solid #2b413a;vertical-align:middle}#pbody button{padding:4px 8px;margin:1px;font-size:12px}
+#pbody .aud{font:12px monospace;color:#b9c9bf;line-height:1.5}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:8px;max-height:36vh}}
+</style>
+<div id="login"><div><h1>VITTORA</h1><small style="text-align:center">Cidade de roleplay online</small>
+<input id="u" placeholder="Nome (3-16, letras/números)" maxlength="16" autocomplete="username">
+<input id="pw" type="password" placeholder="Senha (mínimo 6)" autocomplete="current-password">
+<button id="in">Entrar</button><button id="reg">Criar conta</button><span id="err"></span></div></div>
+<header><span class="logo">VITTORA</span><small id="online"></small></header>
+<main><aside>
+<small>PERSONAGEM</small><h3 id="name" style="margin:4px 0">—</h3>
+<div class="money" id="cash">R$ 0</div><small>Banco: R$ <span id="bank">0</span></small>
+<div style="margin-top:12px"><small>Energia <span id="en">100</span>%</small><div class="bar"><i id="eb"></i></div></div>
+<small id="job">Desempregado</small>
+<div class="actions" id="acts"></div><button id="pbtn" hidden style="width:100%;border-color:#8a7a45">★ Painel staff</button>
+<small>Clique no chão para andar (ou WASD/setas). Clique num prédio para entrar.</small></aside>
+<section id="world"><canvas id="c"></canvas>
+<div class="top"><b id="place">Praça Central</b><br><small id="hint"></small></div>
+<div class="chat"><div id="messages"></div><form id="chat"><input id="msg" maxlength="120" placeholder="Digite uma mensagem..." autocomplete="off"><button>Enviar</button></form></div></section></main>
+<div id="panel" hidden><div id="pbody"></div></div><script src="map.js"></script><script src="game.js"></script></html>
